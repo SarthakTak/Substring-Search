@@ -1,0 +1,39 @@
+#include <stdio.h>
+#include <string.h>
+
+// Manual substring search
+int isSubstring(char str[], char sub[]) {
+    int i, j, lenStr = strlen(str), lenSub = strlen(sub);
+
+    for (i = 0; i <= lenStr - lenSub; i++) {
+        for (j = 0; j < lenSub; j++) {
+            if (str[i + j] != sub[j])
+                break;
+        }
+        if (j == lenSub) return 1; // found
+    }
+    return 0; // not found
+}
+
+int main() {
+    char str[100], sub[100];
+
+    printf("Enter main string: ");
+    scanf("%s", str);
+    printf("Enter substring: ");
+    scanf("%s", sub);
+
+    // Using built-in strstr
+    if (strstr(str, sub) != NULL)
+        printf("Using strstr: '%s' is a substring of '%s'.\n", sub, str);
+    else
+        printf("Using strstr: '%s' is NOT a substring of '%s'.\n", sub, str);
+
+    // Using manual function
+    if (isSubstring(str, sub))
+        printf("Using manual check: '%s' is a substring of '%s'.\n", sub, str);
+    else
+        printf("Using manual check: '%s' is NOT a substring of '%s'.\n", sub, str);
+
+    return 0;
+}
